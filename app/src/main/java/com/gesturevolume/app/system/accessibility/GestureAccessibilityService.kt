@@ -342,14 +342,39 @@ class GestureAccessibilityService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         // No scraping or inspecting accessibility content: events are only used as a signal that
         // the screen changed, so the handle colour can be re-measured (throttled to ~1 per second).
-        if (event == null || event.packageName == packageName) return
+        if (event == null) return
+        // MIUI / HyperOS can silently drop overlay windows: bring the handle back if it is gone
+        ensureHandleAlive()
+        if (event.packageName == packageName) return
         requestBackgroundSample()
+    }
+
+    private var lastHealCheckAt = 0L
+
+    private fun ensureHandleAlive() {
+        val now = SystemClock.uptimeMillis()
+        if (now - lastHealCheckAt < 1500L) return
+        lastHealCheckAt = now
+        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+        if (!pm.isInteractive) return
+        if (!overlayManager.isHandleAttached()) healHandle()
+    }
+
+    // Display size / font size / rotation changed: window sizes are stale, rebuild the handle
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        overlayManager.detachEdgeHandle()
+        serviceScope.launch {
+            delay(300)
+            attachHandle()
+        }
     }
 
     override fun onInterrupt() {
         // The system may interrupt feedback at any time; the handle must stay alive.
         timeoutJob?.cancel()
         overlayManager.hideHud()
+        ensureHandleAlive()
     }
 
     override fun onUnbind(intent: Intent?): Boolean {

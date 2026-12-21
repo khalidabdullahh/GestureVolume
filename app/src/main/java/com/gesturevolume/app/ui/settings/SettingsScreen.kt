@@ -123,16 +123,17 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(
+                androidx.compose.foundation.layout.FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     com.gesturevolume.app.data.model.EdgeSide.entries.forEach { side ->
                         val isSelected = config.edgeSide == side
                         FilterChip(
                             selected = isSelected,
                             onClick = { onUpdateConfig(config.copy(edgeSide = side)) },
-                            label = { Text(if (side == com.gesturevolume.app.data.model.EdgeSide.RIGHT) "Right Edge" else "Left Edge") },
+                            label = { Text(if (side == com.gesturevolume.app.data.model.EdgeSide.RIGHT) "Right Edge" else "Left Edge", maxLines = 1, softWrap = false) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = PrimaryPurple,
                                 selectedLabelColor = TextPrimary,
@@ -155,15 +156,16 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(
+                androidx.compose.foundation.layout.FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     HandleColorMode.entries.forEach { mode ->
                         FilterChip(
                             selected = config.handleColorMode == mode,
                             onClick = { onUpdateConfig(config.copy(handleColorMode = mode)) },
-                            label = { Text(if (mode == HandleColorMode.CUSTOM) "Custom Colour" else "Adaptive") },
+                            label = { Text(if (mode == HandleColorMode.CUSTOM) "Custom Colour" else "Adaptive", maxLines = 1, softWrap = false) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = PrimaryPurple,
                                 selectedLabelColor = TextPrimary,
@@ -235,9 +237,10 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(
+                androidx.compose.foundation.layout.FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     val presets = listOf(
                         "Top" to -240,
@@ -251,7 +254,7 @@ fun SettingsScreen(
                         FilterChip(
                             selected = isSelected,
                             onClick = { onUpdateConfig(config.copy(edgeYOffsetDp = offset)) },
-                            label = { Text(label, fontSize = 12.sp) },
+                            label = { Text(label, fontSize = 12.sp, maxLines = 1, softWrap = false) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = PrimaryPurple,
                                 selectedLabelColor = TextPrimary,
@@ -341,16 +344,17 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(
+                androidx.compose.foundation.layout.FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     listOf(2, 3, 5, 10).forEach { seconds ->
                         val isSelected = config.timeoutSeconds == seconds
                         FilterChip(
                             selected = isSelected,
                             onClick = { onUpdateConfig(config.copy(timeoutSeconds = seconds)) },
-                            label = { Text("${seconds}s") },
+                            label = { Text("${seconds}s", maxLines = 1, softWrap = false) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = PrimaryPurple,
                                 selectedLabelColor = TextPrimary,
@@ -432,9 +436,10 @@ fun SettingsScreen(
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
-                Row(
+                androidx.compose.foundation.layout.FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     HudPlacement.entries.forEach { placement ->
                         FilterChip(
@@ -442,7 +447,9 @@ fun SettingsScreen(
                             onClick = { onUpdateConfig(config.copy(hudPlacement = placement)) },
                             label = {
                                 Text(
-                                    when (placement) {
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    text = when (placement) {
                                         HudPlacement.BESIDE_HANDLE -> "Beside handle"
                                         HudPlacement.CENTER -> "Center"
                                         HudPlacement.TOP -> "Top"

@@ -37,6 +37,13 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
+    // Cap the system font size so phones with a large font setting keep the layout intact
+    override fun attachBaseContext(newBase: android.content.Context) {
+        val config = android.content.res.Configuration(newBase.resources.configuration)
+        if (config.fontScale > 1.15f) config.fontScale = 1.15f
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
+
     private lateinit var gesturePreferences: GesturePreferences
     private lateinit var volumeController: AndroidVolumeController
 

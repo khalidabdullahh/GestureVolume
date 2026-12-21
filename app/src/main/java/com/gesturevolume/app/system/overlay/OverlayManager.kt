@@ -258,7 +258,10 @@ class OverlayManager(private val context: Context) {
                 windowManager.addView(view, params)
                 edgeHandleView = view
                 isEdgeHandleAttached = true
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                edgeHandleView = null
+                isEdgeHandleAttached = false
+            }
         }
     }
 
