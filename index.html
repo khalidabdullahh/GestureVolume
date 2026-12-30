@@ -70,7 +70,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Chelsea+Market&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#06070c; --bg2:#0b0d16; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
@@ -82,7 +82,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden;
-  padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  padding-bottom:env(safe-area-inset-bottom)}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
@@ -300,34 +300,36 @@ footer a:hover{color:#fff}
   section{padding:68px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-/* Fonts: Chelsea Market (body) + Cabin Sketch (display) */
+/* Minimal theme: Inter, smaller type, calm colours, no glow */
 html{font-synthesis:none}
-body{font-family:"Chelsea Market",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
-h1,h2,.brand,.eyebrow,.sec-head .tag,.stat b,.num,.istep b{font-family:"Cabin Sketch","Chelsea Market",system-ui,sans-serif;font-weight:700}
-h1{font-size:clamp(2.6rem,12vw,4.6rem);letter-spacing:0;line-height:1.02}
-h2{font-size:clamp(1.9rem,8vw,2.9rem);letter-spacing:0;line-height:1.08}
-.brand{font-size:1.3rem;letter-spacing:0}
-.eyebrow,.sec-head .tag{letter-spacing:.05em}
-.stat b{font-size:2rem;letter-spacing:0}
-.num{font-size:1.4rem}
-h3{letter-spacing:0}
-.lead{font-size:1rem}
-.phone,.phone *{font-family:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,.brand,.eyebrow,.sec-head .tag,.num,.istep b{font-family:inherit;font-weight:700}
+h1{font-size:clamp(1.9rem,7.5vw,2.9rem);line-height:1.12;letter-spacing:-.025em}
+h2{font-size:clamp(1.35rem,5.4vw,1.9rem);line-height:1.2;letter-spacing:-.02em}
+h3{font-size:.98rem}
+.brand{font-size:1.05rem;letter-spacing:-.01em}
+.lead{font-size:.98rem}
+.eyebrow,.sec-head .tag{letter-spacing:.06em;font-size:.7rem}
+.grad{background:none;-webkit-text-fill-color:currentColor;color:#a5b4fc}
+.aurora,.grid-bg{display:none}
+.glass,.tile,.step,.t{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.btn{min-height:46px;padding:12px 20px;font-size:.95rem;border-radius:12px;box-shadow:none}
+.cta .btn{padding:12px 16px;font-size:.92rem}
+.btn-main{background:#6366f1}
+.fine{font-size:.8rem}
+.num{font-size:1.05rem;width:38px;height:38px}
+.step p,.tile p,.trust p,details p{font-size:.88rem}
+section{padding:32px 0}
+.sec-head{margin-bottom:20px}
+.gh{font-size:.8rem;padding:7px 11px}
+@media (max-width:520px){.bar-right .gh:first-child{display:none}}
 /* icons */
 .ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.125em}
 .trust h3{display:flex;align-items:center;gap:10px}
 .ico.lead{width:22px;height:22px;color:#a5b4fc}
-.cell{display:inline-flex;align-items:center;gap:7px}.cell .ico{width:16px;height:16px;stroke-width:3}
 .toast{display:flex;align-items:center;gap:6px;white-space:nowrap}.toast .ico{width:14px;height:14px;color:var(--cyan)}
-.arr .ico{width:22px;height:22px}
-/* Demo swipe percentage uses the same font as the app HUD (Cabin Sketch Bold) */
-.phone .hud b,.phone .hud small{font-family:"Cabin Sketch","Chelsea Market",system-ui,sans-serif;font-weight:700}
-/* Demo "Tap me" label uses Cabin Sketch Bold too */
-.phone .hint,.phone .hint *{font-family:"Cabin Sketch","Chelsea Market",system-ui,sans-serif;font-weight:700}
-.phone .hint{font-size:.8rem;letter-spacing:.02em}
+.phone .hud b{font-size:2.3rem;line-height:1;font-weight:800}
 .phone .hint span{margin-right:14px}.phone.left .hint span{margin-right:0;margin-left:14px}
-.hud b{font-size:2.5rem;line-height:1;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.75)}
-.hud small{font-size:.7rem}
 @media (min-width:820px){h1{font-size:clamp(2.8rem,5vw,4.2rem)}h2{font-size:clamp(2rem,3.6vw,2.7rem)}}
 </style>
 </head>
@@ -337,7 +339,7 @@ h3{letter-spacing:0}
 <header>
   <div class="wrap bar">
     <a href="#" class="brand"><img src="./assets/app_icon_512x512.png" alt="" width="32" height="32"><span>Gesture<b>Volume</b></span></a>
-    <nav class="nav"><a href="#demo">Try it</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="./blog/">Blog</a><a href="./seo/">Guides</a></nav>
+    <nav class="nav"><a href="#demo">Try it</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="./blog/">Blog</a><a href="./seo/">Guides</a></nav>
     <div class="bar-right"><a class="gh" href="https://www.amazon.com/dp/B0HKC7R38G" target="_blank" rel="noopener noreferrer" style="color:#ffaa1d;border-color:rgba(255,170,29,.35)">Amazon Store</a><a class="gh" href="https://github.com/khalidabdullahh/GestureVolume" target="_blank" rel="noopener noreferrer">GitHub</a></div>
   </div>
 </header>
@@ -400,15 +402,6 @@ h3{letter-spacing:0}
   </div>
 </section>
 
-<section style="padding-top:8px;padding-bottom:24px"><div class="wrap">
-  <div class="stats reveal">
-    <div class="stat glass"><b class="grad">1 tap</b><span>to open volume</span></div>
-    <div class="stat glass"><b class="grad">~1.2 MB</b><span>tiny install</span></div>
-    <div class="stat glass"><b class="grad">0</b><span>internet permissions</span></div>
-    <div class="stat glass"><b class="grad">3 sec</b><span>then it goes quiet</span></div>
-  </div>
-</div></section>
-
 <section id="how"><div class="wrap">
   <div class="sec-head reveal"><span class="tag">How it works</span><h2>Three steps. <span class="grad">Zero learning curve.</span></h2></div>
   <div class="steps">
@@ -416,15 +409,6 @@ h3{letter-spacing:0}
     <div class="step glass reveal"><div class="num">2</div><div><h3>Volume bar opens</h3><p>You get Android's native volume panel, same look as pressing a volume key.</p></div></div>
     <div class="step glass reveal"><div class="num">3</div><div><h3>It goes inactive</h3><p>After a few seconds the handle shrinks back to a faint line and stays out of the way.</p></div></div>
   </div>
-
-  <div class="sec-head reveal" style="margin-top:56px"><span class="tag">Under the hood</span><h2>What happens when you tap</h2></div>
-  <div class="flow">
-    <div class="node glass reveal">Touch on handle<small>Overlay drawn by an accessibility service</small></div><div class="arr"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
-    <div class="node glass reveal">Tap or swipe?<small>Tiny movement counts as a tap</small></div><div class="arr"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
-    <div class="node glass reveal">Tap, then <code>FLAG_SHOW_UI</code><small>AudioManager shows the system panel, volume unchanged</small></div><div class="arr"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
-    <div class="node glass reveal">Idle timer<small>Handle collapses after your timeout</small></div>
-  </div>
-  <p class="lead reveal" style="font-size:.92rem;margin-top:16px">Prefer sliding? Drag the handle up or down and Gesture Volume changes media volume directly, with a small HUD.</p>
 </div></section>
 
 <section id="features"><div class="wrap">
@@ -436,29 +420,6 @@ h3{letter-spacing:0}
     <div class="tile glass reveal"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></div><h3>Make it yours</h3><p>Pick the edge, height, size, transparency and timeout in Settings.</p></div>
     <div class="tile glass reveal"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Private by design</h3><p>No internet permission, no screen reading, no tracking.</p></div>
     <div class="tile glass reveal"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></div><h3>Double-tap screenshot</h3><p>Double-tap the handle to grab a screenshot. Switch it off in Settings anytime.</p></div>
-    <div class="tile glass reveal"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-battery-charging"/></svg></div><h3>Light on battery</h3><p>Event-driven. Nothing loops in the background while you are not touching it.</p></div>
-    <div class="tile glass reveal"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg></div><h3>Built-in test sandbox</h3><p>Try the handle inside the app before you use it over other apps.</p></div>
-  </div>
-</div></section>
-
-<section id="compare"><div class="wrap">
-  <div class="sec-head reveal"><span class="tag">Compare</span><h2>Why not a floating bubble?</h2></div>
-  <div class="cmp glass reveal"><table>
-    <tr><th></th><th>Hardware keys</th><th>Floating bubble apps</th><th class="us">Gesture Volume</th></tr>
-    <tr><td>Works when keys are broken</td><td class="n"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>No</span></td><td class="y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Yes</span></td><td class="us y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Yes</span></td></tr>
-    <tr><td>Uses native volume bar</td><td class="y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Yes</span></td><td class="n"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Rarely</span></td><td class="us y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Yes</span></td></tr>
-    <tr><td>Screen clutter</td><td class="y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>None</span></td><td class="n"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Big bubble</span></td><td class="us y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Slim line</span></td></tr>
-    <tr><td>Hides when idle</td><td class="y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Yes</span></td><td class="m"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg>Sometimes</span></td><td class="us y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Automatically</span></td></tr>
-    <tr><td>Internet access</td><td class="y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>None</span></td><td class="m"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg>Often</span></td><td class="us y"><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>None</span></td></tr>
-  </table></div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="sec-head reveal"><span class="tag">Privacy</span><h2>Quiet by design</h2></div>
-  <div class="trust">
-    <div class="t glass reveal"><h3><svg class="ico lead" aria-hidden="true"><use href="#i-wifi-off"/></svg>No internet</h3><p>The app does not request internet permission. It cannot send anything anywhere.</p></div>
-    <div class="t glass reveal"><h3><svg class="ico lead" aria-hidden="true"><use href="#i-eye-off"/></svg>No screen reading</h3><p>Accessibility is used only to draw the handle. Content retrieval is switched off.</p></div>
-    <div class="t glass reveal"><h3><svg class="ico lead" aria-hidden="true"><use href="#i-megaphone-off"/></svg>No ads in the app</h3><p>No trackers or analytics inside the Android app. Only this website shows ads.</p></div>
   </div>
 </div></section>
 
@@ -492,10 +453,6 @@ h3{letter-spacing:0}
   <div class="links"><a href="./blog/">Blog</a><a href="./seo/">Guides</a><a href="https://www.amazon.com/dp/B0HKC7R38G" target="_blank" rel="noopener noreferrer">Amazon Appstore</a><a href="https://github.com/khalidabdullahh/GestureVolume" target="_blank" rel="noopener noreferrer">GitHub</a>
   <span>By <a href="https://github.com/khalidabdullahh" target="_blank" rel="noopener noreferrer" style="color:#a5b4fc">khalidabdullahh</a></span></div>
 </div></footer>
-
-<div class="dock"><a class="btn btn-main" href="./downloads/GestureVolume-latest.apk" download="GestureVolume.apk">
-  <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download APK</a>
-  <a class="btn btn-ghost" href="#demo">Try demo</a></div>
 
 <script>
 (function(){
